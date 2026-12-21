@@ -1,0 +1,13 @@
+# Runtime: inference, evaluation, post-processing, web server (CPU only)
+# Python 3.10 or 3.11 recommended.
+mltu>=1.2.5
+onnxruntime>=1.15          # CPU build. Do NOT also install onnxruntime-gpu
+opencv-python>=4.8,<5
+numpy>=1.24,<2
+pandas>=1.5
+PyYAML>=6.0
+Pillow>=9.4
+tqdm
+symspellpy>=6.7            # post-processing (ships its own dictionaries)
+flask>=3.0
+waitress>=3.0              # production WSGI server, works on Windows
