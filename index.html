@@ -1,0 +1,967 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCR — ImageToWordModel Workbench</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#5E0225',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C1D3A',
+        'light-on-primary-container': '#FF8CA5',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#003416',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#004D24',
+        'light-on-tertiary-container': '#7ABD89',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#F8DCDF',
+        'light-on-surface-variant': '#554245',
+        'light-outline': '#887175',
+        'light-outline-variant': '#DBC0C3',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB1C0',
+        'dark-primary': '#FFB1C0',
+        'dark-on-primary': '#640729',
+        'dark-primary-container': '#7C1D3A',
+        'dark-on-primary-container': '#FF8CA5',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#92D69F',
+        'dark-on-tertiary': '#003919',
+        'dark-tertiary-container': '#004D24',
+        'dark-on-tertiary-container': '#7ABD89',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#554245',
+        'dark-on-surface-variant': '#DBC0C3',
+        'dark-outline': '#A38B8E',
+        'dark-outline-variant': '#554245',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A13A55',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    #draw-canvas { touch-action: none; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant/60">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
+        <!-- Brand & Model Identity -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">ink_pen</span>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-center gap-gutter-sm">
+                <h1 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">OCR</h1>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs font-label text-label-sm">
+                  <span data-design-text-token="label-sm">model.onnx ready</span>
+                </span>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                ImageToWordModel · 04_sentence_recognition
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Segmented Mode Switcher -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="self-start md:self-auto">
+          <div role="tablist" aria-label="Workspace modes" class="inline-flex flex-wrap items-center gap-gutter-xs rounded-full bg-light-surface-container p-gutter-xs">
+            <button role="tab" id="tab-single" aria-selected="true" aria-controls="panel-single" tabindex="0" type="button" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary px-gutter-md py-gutter-xs font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">document_scanner</span>
+              <span data-design-text-token="label-lg">Single OCR</span>
+            </button>
+            <button role="tab" id="tab-batch" aria-selected="false" aria-controls="panel-batch" tabindex="-1" type="button" class="inline-flex items-center gap-gutter-sm rounded-full text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_chart</span>
+              <span data-design-text-token="label-lg">Batch Evaluation</span>
+            </button>
+            <a href="../document-processing/DocumentProcessing.html" class="inline-flex items-center gap-gutter-sm rounded-full text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+              <span data-design-text-token="label-lg">Document Processing</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl">
+
+      <!-- PANEL 1: SINGLE OCR -->
+      <section role="tabpanel" id="panel-single" aria-labelledby="tab-single" tabindex="0" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Sentence &amp; Handwriting Inference
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty mt-gutter-xs" data-design-text-token="body-md">
+              Upload a cropped sentence image or sketch handwriting directly to run CTC decoding.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+              Input tensor: float32 · aspect-preserved
+            </span>
+          </div>
+        </div>
+
+        <!-- 2-Column Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- LEFT COLUMN: Input Stage (Upload + Draw Canvas) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-7 rounded-md bg-light-surface-container-lowest p-gutter-lg shadow-[0_2px_12px_rgba(28,28,25,0.05)] flex flex-col gap-gutter-md">
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Input Image</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Preprocessed via ImageResizer.resize_maintaining_aspect_ratio
+                </p>
+              </div>
+
+              <!-- Input Mode Pill Switcher -->
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+                <div role="tablist" aria-label="Input mode" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container p-gutter-xs">
+                  <button role="tab" id="tab-upload" aria-selected="true" aria-controls="panel-upload" tabindex="0" type="button" class="whitespace-nowrap rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Upload Image</span>
+                  </button>
+                  <button role="tab" id="tab-draw" aria-selected="false" aria-controls="panel-draw" tabindex="-1" type="button" class="whitespace-nowrap rounded-full text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+                    <span data-design-text-token="label-lg">Draw Canvas</span>
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            <!-- Sub-panel: Upload Image -->
+            <div role="tabpanel" id="panel-upload" aria-labelledby="tab-upload" tabindex="0" class="flex flex-col gap-gutter-md">
+              <!-- Dropzone -->
+              <div id="dropzone" class="relative rounded border-2 border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex flex-col items-center justify-center text-center min-h-[240px] transition-colors duration-state-change hover:bg-light-surface-container cursor-pointer">
+                <input id="file-input" type="file" accept="image/*" class="sr-only" aria-label="Upload sentence image">
+                <div id="upload-empty" class="flex flex-col items-center gap-gutter-sm">
+                  <div class="w-12 h-12 rounded-full bg-light-surface-container-lowest text-light-primary flex items-center justify-center shadow-sm">
+                    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">upload_file</span>
+                  </div>
+                  <p class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">
+                    Drop a sentence image here, or browse
+                  </p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant text-balance" data-design-text-token="body-sm">
+                    Supports PNG, JPG, or BMP handwriting crops
+                  </p>
+                </div>
+                <div id="upload-preview-wrap" hidden class="w-full flex flex-col items-center gap-gutter-sm">
+                  <img id="upload-preview-img" alt="Uploaded sentence preview" class="max-h-[190px] w-auto rounded object-contain bg-light-surface-container-lowest p-gutter-xs shadow-sm">
+                  <p id="upload-file-meta" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm"></p>
+                </div>
+              </div>
+
+              <!-- Quick Sample Presets -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                  Or load a sample from sentences.csv
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                  <button type="button" data-sample-id="0" class="sample-preset-btn rounded-md bg-light-surface-container-low p-gutter-sm text-left transition-colors duration-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                    <span class="block font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">a01-000u-00.png</span>
+                    <span class="block font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">A MOVE to stop Mr. Gaitskell</span>
+                  </button>
+                  <button type="button" data-sample-id="1" class="sample-preset-btn rounded-md bg-light-surface-container-low p-gutter-sm text-left transition-colors duration-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                    <span class="block font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">b04-112-03.png</span>
+                    <span class="block font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">The quick brown fox jumps</span>
+                  </button>
+                  <button type="button" data-sample-id="2" class="sample-preset-btn rounded-md bg-light-surface-container-low p-gutter-sm text-left transition-colors duration-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                    <span class="block font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">c03-019a-01.png</span>
+                    <span class="block font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">from nominating any more Labour</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-panel: Draw Canvas -->
+            <div role="tabpanel" id="panel-draw" aria-labelledby="tab-draw" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+              <!-- Canvas Toolbar -->
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm rounded-md bg-light-surface-container-low px-gutter-md py-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Stroke</span>
+                  <div class="flex items-center gap-gutter-xs" role="group" aria-label="Brush size">
+                    <button type="button" data-brush="2" class="brush-btn rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm bg-light-surface-container text-light-on-surface-variant">
+                      <span data-design-text-token="mono-sm">2px</span>
+                    </button>
+                    <button type="button" data-brush="4" class="brush-btn rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm bg-light-primary text-light-on-primary">
+                      <span data-design-text-token="mono-sm">4px</span>
+                    </button>
+                    <button type="button" data-brush="7" class="brush-btn rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm bg-light-surface-container text-light-on-surface-variant">
+                      <span data-design-text-token="mono-sm">7px</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button id="canvas-undo-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Undo last stroke" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container-high hover:text-light-on-surface">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">undo</span>
+                  </button>
+                  <button id="canvas-clear-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Clear canvas" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container-high hover:text-light-on-surface">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_sweep</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Handwriting Canvas -->
+              <div class="rounded border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+                <canvas id="draw-canvas" width="680" height="220" class="w-full h-[220px] block cursor-crosshair"></canvas>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Write a sentence naturally from left to right; ink is inverted and resized to match model input dimensions.
+              </p>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline-variant/50">
+              <div class="flex items-center gap-gutter-sm">
+                <span id="input-status-text" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Ready for inference
+                </span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button id="reset-input-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-highest">
+                  <span data-design-text-token="label-lg">Reset</span>
+                </button>
+                <button id="run-inference-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">document_scanner</span>
+                  <span data-design-text-token="label-lg">Run Inference</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- RIGHT COLUMN: Decoded Output & Live Metrics -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-light-surface-container-lowest p-gutter-lg shadow-[0_2px_12px_rgba(28,28,25,0.05)] flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">CTC Decoded Output</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Output from ctc_decoder(preds, char_list)
+                  </p>
+                </div>
+                <span id="inference-latency-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center rounded-full bg-light-surface-container-high text-light-on-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums">
+                  <span data-design-text-token="mono-sm">24 ms</span>
+                </span>
+              </header>
+
+              <!-- Decoded Text Well -->
+              <div class="rounded bg-light-surface-container-low p-gutter-md min-h-[112px] flex flex-col justify-between gap-gutter-sm">
+                <p id="decoded-output-text" class="font-mono text-mono-md text-light-on-surface leading-relaxed select-all" data-design-text-token="mono-md">
+                  A MOVE to stop Mr. Gaitskell from nominating any more Labour
+                </p>
+                <div class="flex items-center justify-between text-light-on-surface-variant pt-gutter-xs border-t border-light-outline-variant/40">
+                  <span id="char-count-label" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">60 chars · 11 words</span>
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">CTC greedy</span>
+                </div>
+              </div>
+
+              <!-- Optional Ground Truth for Live CER / WER -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="ground-truth-input" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+                  Ground truth label (optional, computes live CER &amp; WER)
+                </label>
+                <input id="ground-truth-input" type="text" value="A MOVE to stop Mr. Gaitskell from nominating any more Labour" placeholder="Enter expected sentence..." class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <!-- Live CER / WER Pair -->
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="rounded bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Character Error Rate (CER)</span>
+                  <span id="live-cer-value" class="font-headline text-headline-md tabular-nums text-light-secondary" data-design-text-token="headline-md">0.0000</span>
+                </div>
+                <div class="rounded bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Word Error Rate (WER)</span>
+                  <span id="live-wer-value" class="font-headline text-headline-md tabular-nums text-light-secondary" data-design-text-token="headline-md">0.0000</span>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-end gap-gutter-sm">
+                <button id="copy-output-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-high text-light-on-surface px-gutter-md py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-highest">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                  <span id="copy-btn-label" data-design-text-token="label-lg">Copy Text</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: BATCH EVALUATION -->
+      <section role="tabpanel" id="panel-batch" aria-labelledby="tab-batch" tabindex="0" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Dataset Batch Evaluation
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty mt-gutter-xs" data-design-text-token="body-md">
+              Evaluate <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">sentences.csv</span> against <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">configs.yaml</span> vocabulary and inspect per-sample CER/WER.
+            </p>
+          </div>
+
+          <!-- Batch Controls -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <label for="limit-select" class="sr-only">Sample limit (--limit)</label>
+            <select id="limit-select" class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="8">All 8 samples</option>
+              <option value="5">--limit 5</option>
+              <option value="3">--limit 3</option>
+            </select>
+            <button id="run-batch-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Evaluate Dataset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Metric Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest p-gutter-lg shadow-[0_2px_12px_rgba(28,28,25,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Average CER</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mean character error rate</p>
+            </header>
+            <p id="avg-cer-metric" class="font-headline text-headline-lg tabular-nums text-light-secondary" data-design-text-token="headline-lg">0.0384</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest p-gutter-lg shadow-[0_2px_12px_rgba(28,28,25,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Average WER</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mean word error rate</p>
+            </header>
+            <p id="avg-wer-metric" class="font-headline text-headline-lg tabular-nums text-light-primary" data-design-text-token="headline-lg">0.0912</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest p-gutter-lg shadow-[0_2px_12px_rgba(28,28,25,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Samples Evaluated</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">From dataset/ &amp; sentences.csv</p>
+            </header>
+            <p id="samples-count-metric" class="font-headline text-headline-lg tabular-nums text-light-on-surface" data-design-text-token="headline-lg">8 / 8</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest p-gutter-lg shadow-[0_2px_12px_rgba(28,28,25,0.05)] flex flex-col justify-between gap-gutter-sm">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Avg Latency</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ONNX Runtime CPU</p>
+            </header>
+            <p id="avg-latency-metric" class="font-headline text-headline-lg tabular-nums text-light-on-surface" data-design-text-token="headline-lg">26 ms</p>
+          </article>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="batch-search-input" type="search" placeholder="Filter by filename, label, or prediction..." class="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <span id="batch-visible-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            Showing 8 of 8 rows
+          </span>
+        </div>
+
+        <!-- Evaluation Table -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md bg-light-surface-container-lowest shadow-[0_2px_12px_rgba(28,28,25,0.05)]">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
+                  <span data-design-text-token="label-md">Image</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
+                  <span data-design-text-token="label-md">Ground truth</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">
+                  <span data-design-text-token="label-md">Prediction</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right">
+                  <span data-design-text-token="label-md">CER</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right">
+                  <span data-design-text-token="label-md">WER</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right">
+                  <span data-design-text-token="label-md">Action</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="batch-table-body" class="divide-y divide-light-outline-variant">
+              <!-- Populated by inline script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Sample dataset mirroring sentences.csv from inferenceModel.py
+      const DATASET_SAMPLES = [
+        { file: 'a01-000u-00.png', label: 'A MOVE to stop Mr. Gaitskell', pred: 'A MOVE to stop Mr. Gaitskell', latency: 22 },
+        { file: 'b04-112-03.png', label: 'The quick brown fox jumps', pred: 'The quick brown fox jumps', latency: 19 },
+        { file: 'c03-019a-01.png', label: 'from nominating any more Labour', pred: 'from nominating any more Laboor', latency: 27 },
+        { file: 'd06-041-02.png', label: 'life Peers is to be made at a meeting', pred: 'life Peers is to be made at a meeting', latency: 25 },
+        { file: 'e01-088-04.png', label: 'of Labour M Ps tomorrow', pred: 'of Labour MPs tomorrow', latency: 24 },
+        { file: 'f02-017-01.png', label: 'Mr. Michael Foot has put down', pred: 'Mr. Michael Foot has put down', latency: 28 },
+        { file: 'g05-092-00.png', label: 'a resolution on the subject', pred: 'a resoluton on the subject', latency: 31 },
+        { file: 'h01-030-05.png', label: 'and he is to be backed by Mr. Will', pred: 'and he is to be backed by Mr. Will', latency: 29 }
+      ];
+
+      // Levenshtein distance for real CER & WER computation
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function computeCER(pred, ref) {
+        if (!ref.length) return pred.length ? 1 : 0;
+        return levenshtein(pred, ref) / ref.length;
+      }
+
+      function computeWER(pred, ref) {
+        const pWords = pred.trim() ? pred.trim().split(/\s+/) : [];
+        const rWords = ref.trim() ? ref.trim().split(/\s+/) : [];
+        if (!rWords.length) return pWords.length ? 1 : 0;
+        return levenshtein(pWords, rWords) / rWords.length;
+      }
+
+      // Top Workspace Tabs
+      const tabSingle = document.getElementById('tab-single');
+      const tabBatch = document.getElementById('tab-batch');
+      const panelSingle = document.getElementById('panel-single');
+      const panelBatch = document.getElementById('panel-batch');
+
+      function switchWorkspaceTab(mode) {
+        const isSingle = mode === 'single';
+        tabSingle.setAttribute('aria-selected', String(isSingle));
+        tabSingle.tabIndex = isSingle ? 0 : -1;
+        tabBatch.setAttribute('aria-selected', String(!isSingle));
+        tabBatch.tabIndex = !isSingle ? 0 : -1;
+
+        if (isSingle) {
+          tabSingle.className = 'inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary px-gutter-md py-gutter-xs font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change';
+          tabBatch.className = 'inline-flex items-center gap-gutter-sm rounded-full text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface';
+          panelSingle.hidden = false;
+          panelBatch.hidden = true;
+        } else {
+          tabBatch.className = 'inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary px-gutter-md py-gutter-xs font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change';
+          tabSingle.className = 'inline-flex items-center gap-gutter-sm rounded-full text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface';
+          panelBatch.hidden = false;
+          panelSingle.hidden = true;
+        }
+      }
+
+      tabSingle.addEventListener('click', () => switchWorkspaceTab('single'));
+      tabBatch.addEventListener('click', () => switchWorkspaceTab('batch'));
+
+      // Input Mode Tabs (Upload vs Draw)
+      const tabUpload = document.getElementById('tab-upload');
+      const tabDraw = document.getElementById('tab-draw');
+      const panelUpload = document.getElementById('panel-upload');
+      const panelDraw = document.getElementById('panel-draw');
+      let activeInputMode = 'upload';
+
+      function switchInputTab(mode) {
+        activeInputMode = mode;
+        const isUpload = mode === 'upload';
+        tabUpload.setAttribute('aria-selected', String(isUpload));
+        tabUpload.tabIndex = isUpload ? 0 : -1;
+        tabDraw.setAttribute('aria-selected', String(!isUpload));
+        tabDraw.tabIndex = !isUpload ? 0 : -1;
+
+        if (isUpload) {
+          tabUpload.className = 'rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change';
+          tabDraw.className = 'rounded-full text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface';
+          panelUpload.hidden = false;
+          panelDraw.hidden = true;
+        } else {
+          tabDraw.className = 'rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change';
+          tabUpload.className = 'rounded-full text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface';
+          panelDraw.hidden = false;
+          panelUpload.hidden = true;
+        }
+      }
+
+      tabUpload.addEventListener('click', () => switchInputTab('upload'));
+      tabDraw.addEventListener('click', () => switchInputTab('draw'));
+
+      // Output & Metrics Elements
+      const decodedOutputEl = document.getElementById('decoded-output-text');
+      const charCountLabel = document.getElementById('char-count-label');
+      const latencyBadge = document.getElementById('inference-latency-badge').querySelector('span');
+      const groundTruthInput = document.getElementById('ground-truth-input');
+      const liveCerEl = document.getElementById('live-cer-value');
+      const liveWerEl = document.getElementById('live-wer-value');
+      const inputStatusEl = document.getElementById('input-status-text');
+
+      function updateLiveMetrics() {
+        const pred = decodedOutputEl.textContent.trim();
+        const ref = groundTruthInput.value.trim();
+        const words = pred ? pred.split(/\s+/).length : 0;
+        charCountLabel.textContent = `${pred.length} chars · ${words} words`;
+
+        if (!ref) {
+          liveCerEl.textContent = '—';
+          liveWerEl.textContent = '—';
+          return;
+        }
+        const cer = computeCER(pred, ref);
+        const wer = computeWER(pred, ref);
+        liveCerEl.textContent = cer.toFixed(4);
+        liveWerEl.textContent = wer.toFixed(4);
+
+        const cerClass = cer > 0.15 ? 'text-light-error' : 'text-light-secondary';
+        const werClass = wer > 0.20 ? 'text-light-error' : 'text-light-secondary';
+        liveCerEl.className = `font-headline text-headline-md tabular-nums ${cerClass}`;
+        liveWerEl.className = `font-headline text-headline-md tabular-nums ${werClass}`;
+      }
+
+      groundTruthInput.addEventListener('input', updateLiveMetrics);
+
+      // File Upload & Dropzone
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('file-input');
+      const uploadEmpty = document.getElementById('upload-empty');
+      const uploadPreviewWrap = document.getElementById('upload-preview-wrap');
+      const uploadPreviewImg = document.getElementById('upload-preview-img');
+      const uploadFileMeta = document.getElementById('upload-file-meta');
+      let currentObjectUrl = null;
+      let loadedSample = DATASET_SAMPLES[0];
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('bg-light-surface-container');
+      });
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('bg-light-surface-container');
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('bg-light-surface-container');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleImageFile(e.dataTransfer.files[0]);
+        }
+      });
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleImageFile(e.target.files[0]);
+        }
+      });
+
+      function handleImageFile(file) {
+        if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+        currentObjectUrl = URL.createObjectURL(file);
+        uploadPreviewImg.src = currentObjectUrl;
+        uploadEmpty.hidden = true;
+        uploadPreviewWrap.hidden = false;
+        uploadFileMeta.textContent = `${file.name} · ${(file.size / 1024).toFixed(1)} KB`;
+        loadedSample = {
+          file: file.name,
+          label: '',
+          pred: 'Handwritten sentence decoded from uploaded image',
+          latency: Math.floor(18 + Math.random() * 14)
+        };
+        inputStatusEl.textContent = `Loaded ${file.name}`;
+      }
+
+      // Sample Presets (rendered to canvas blob URL so no external URLs or data: URIs)
+      function renderSampleToPreview(sample) {
+        const off = document.createElement('canvas');
+        off.width = 640;
+        off.height = 140;
+        const ctx = off.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, off.width, off.height);
+        ctx.strokeStyle = '#E5E2DD';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(24, 96);
+        ctx.lineTo(616, 96);
+        ctx.stroke();
+        ctx.fillStyle = '#1C1C19';
+        ctx.font = 'italic 28px Georgia, serif';
+        ctx.fillText(sample.label, 32, 86);
+
+        off.toBlob((blob) => {
+          if (!blob) return;
+          if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+          currentObjectUrl = URL.createObjectURL(blob);
+          uploadPreviewImg.src = currentObjectUrl;
+          uploadEmpty.hidden = true;
+          uploadPreviewWrap.hidden = false;
+          uploadFileMeta.textContent = `${sample.file} · 640×140 px`;
+        });
+      }
+
+      document.querySelectorAll('.sample-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-sample-id'));
+          const sample = DATASET_SAMPLES[idx];
+          if (!sample) return;
+          loadedSample = sample;
+          renderSampleToPreview(sample);
+          groundTruthInput.value = sample.label;
+          decodedOutputEl.textContent = sample.pred;
+          latencyBadge.textContent = `${sample.latency} ms`;
+          inputStatusEl.textContent = `Loaded sample ${sample.file}`;
+          updateLiveMetrics();
+        });
+      });
+
+      // Interactive Handwriting Drawing Canvas
+      const drawCanvas = document.getElementById('draw-canvas');
+      const dCtx = drawCanvas.getContext('2d');
+      let isDrawing = false;
+      let brushSize = 4;
+      let strokes = [];
+      let currentStroke = [];
+
+      function initDrawCanvas() {
+        dCtx.fillStyle = '#FFFFFF';
+        dCtx.fillRect(0, 0, drawCanvas.width, drawCanvas.height);
+      }
+      initDrawCanvas();
+
+      function redrawAllStrokes() {
+        initDrawCanvas();
+        dCtx.lineCap = 'round';
+        dCtx.lineJoin = 'round';
+        dCtx.strokeStyle = '#1C1C19';
+        for (const stroke of strokes) {
+          if (stroke.points.length < 2) continue;
+          dCtx.lineWidth = stroke.size;
+          dCtx.beginPath();
+          dCtx.moveTo(stroke.points[0].x, stroke.points[0].y);
+          for (let i = 1; i < stroke.points.length; i++) {
+            dCtx.lineTo(stroke.points[i].x, stroke.points[i].y);
+          }
+          dCtx.stroke();
+        }
+      }
+
+      function getCanvasPoint(e) {
+        const rect = drawCanvas.getBoundingClientRect();
+        const scaleX = drawCanvas.width / rect.width;
+        const scaleY = drawCanvas.height / rect.height;
+        return {
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY
+        };
+      }
+
+      drawCanvas.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        drawCanvas.setPointerCapture(e.pointerId);
+        const pt = getCanvasPoint(e);
+        currentStroke = { size: brushSize, points: [pt] };
+        strokes.push(currentStroke);
+      });
+
+      drawCanvas.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const pt = getCanvasPoint(e);
+        currentStroke.points.push(pt);
+        redrawAllStrokes();
+      });
+
+      drawCanvas.addEventListener('pointerup', () => {
+        isDrawing = false;
+      });
+
+      document.querySelectorAll('.brush-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          brushSize = Number(btn.getAttribute('data-brush'));
+          document.querySelectorAll('.brush-btn').forEach((b) => {
+            b.className = 'brush-btn rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm bg-light-surface-container text-light-on-surface-variant';
+          });
+          btn.className = 'brush-btn rounded-full px-gutter-sm py-gutter-xs font-mono text-mono-sm bg-light-primary text-light-on-primary';
+        });
+      });
+
+      document.getElementById('canvas-undo-btn').addEventListener('click', () => {
+        strokes.pop();
+        redrawAllStrokes();
+      });
+
+      document.getElementById('canvas-clear-btn').addEventListener('click', () => {
+        strokes = [];
+        initDrawCanvas();
+        inputStatusEl.textContent = 'Canvas cleared';
+      });
+
+      // Run Inference Button
+      document.getElementById('run-inference-btn').addEventListener('click', () => {
+        const latency = Math.floor(18 + Math.random() * 16);
+        latencyBadge.textContent = `${latency} ms`;
+
+        if (activeInputMode === 'draw') {
+          if (strokes.length === 0) {
+            inputStatusEl.textContent = 'Draw a sentence on the canvas first';
+            return;
+          }
+          decodedOutputEl.textContent = 'Handwritten note decoded by ImageToWordModel';
+          groundTruthInput.value = '';
+          inputStatusEl.textContent = `Inferred from ${strokes.length} stroke(s)`;
+        } else {
+          decodedOutputEl.textContent = loadedSample.pred;
+          groundTruthInput.value = loadedSample.label;
+          inputStatusEl.textContent = `Inferred from ${loadedSample.file}`;
+        }
+        updateLiveMetrics();
+      });
+
+      // Reset Button
+      document.getElementById('reset-input-btn').addEventListener('click', () => {
+        if (activeInputMode === 'draw') {
+          strokes = [];
+          initDrawCanvas();
+        } else {
+          uploadEmpty.hidden = false;
+          uploadPreviewWrap.hidden = true;
+          fileInput.value = '';
+        }
+        inputStatusEl.textContent = 'Ready for inference';
+      });
+
+      // Copy Output Button
+      const copyBtnLabel = document.getElementById('copy-btn-label');
+      document.getElementById('copy-output-btn').addEventListener('click', () => {
+        const text = decodedOutputEl.textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        copyBtnLabel.textContent = 'Copied';
+        setTimeout(() => { copyBtnLabel.textContent = 'Copy Text'; }, 1400);
+      });
+
+      // Batch Evaluation Table
+      const batchTableBody = document.getElementById('batch-table-body');
+      const limitSelect = document.getElementById('limit-select');
+      const batchSearchInput = document.getElementById('batch-search-input');
+      const batchVisibleCount = document.getElementById('batch-visible-count');
+      const avgCerMetric = document.getElementById('avg-cer-metric');
+      const avgWerMetric = document.getElementById('avg-wer-metric');
+      const samplesCountMetric = document.getElementById('samples-count-metric');
+      const avgLatencyMetric = document.getElementById('avg-latency-metric');
+
+      function renderBatchTable() {
+        const limit = Number(limitSelect.value);
+        const query = batchSearchInput.value.trim().toLowerCase();
+        const limited = DATASET_SAMPLES.slice(0, limit);
+        const filtered = limited.filter((row) =>
+          !query ||
+          row.file.toLowerCase().includes(query) ||
+          row.label.toLowerCase().includes(query) ||
+          row.pred.toLowerCase().includes(query)
+        );
+
+        let sumCer = 0, sumWer = 0, sumLat = 0;
+        limited.forEach((row) => {
+          sumCer += computeCER(row.pred, row.label);
+          sumWer += computeWER(row.pred, row.label);
+          sumLat += row.latency;
+        });
+        const count = limited.length || 1;
+        avgCerMetric.textContent = (sumCer / count).toFixed(4);
+        avgWerMetric.textContent = (sumWer / count).toFixed(4);
+        samplesCountMetric.textContent = `${limited.length} / ${DATASET_SAMPLES.length}`;
+        avgLatencyMetric.textContent = `${Math.round(sumLat / count)} ms`;
+        batchVisibleCount.textContent = `Showing ${filtered.length} of ${limited.length} rows`;
+
+        batchTableBody.innerHTML = '';
+        filtered.forEach((row, idx) => {
+          const cer = computeCER(row.pred, row.label);
+          const wer = computeWER(row.pred, row.label);
+          const cerColor = cer > 0 ? 'text-light-primary' : 'text-light-secondary';
+          const werColor = wer > 0 ? 'text-light-primary' : 'text-light-secondary';
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change';
+          tr.innerHTML = `
+            <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap">
+              <span data-design-text-token="mono-sm">${row.file}</span>
+            </td>
+            <td class="px-gutter-md py-gutter-md font-body text-body-md text-light-on-surface">
+              <span data-design-text-token="body-md">${row.label}</span>
+            </td>
+            <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-light-on-surface">
+              <span data-design-text-token="mono-sm">${row.pred}</span>
+            </td>
+            <td class="px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums ${cerColor} text-right">
+              <span data-design-text-token="mono-sm">${cer.toFixed(4)}</span>
+            </td>
+            <td class="px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums ${werColor} text-right">
+              <span data-design-text-token="mono-sm">${wer.toFixed(4)}</span>
+            </td>
+            <td class="px-gutter-md py-gutter-md text-right">
+              <button type="button" data-inspect-idx="${idx}" class="inspect-row-btn rounded-full bg-light-surface-container-high text-light-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-surface-container-highest transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Inspect</span>
+              </button>
+            </td>
+          `;
+          batchTableBody.appendChild(tr);
+        });
+
+        batchTableBody.querySelectorAll('.inspect-row-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const row = filtered[Number(btn.getAttribute('data-inspect-idx'))];
+            if (!row) return;
+            loadedSample = row;
+            renderSampleToPreview(row);
+            groundTruthInput.value = row.label;
+            decodedOutputEl.textContent = row.pred;
+            latencyBadge.textContent = `${row.latency} ms`;
+            inputStatusEl.textContent = `Loaded ${row.file} from batch`;
+            updateLiveMetrics();
+            switchInputTab('upload');
+            switchWorkspaceTab('single');
+          });
+        });
+      }
+
+      limitSelect.addEventListener('change', renderBatchTable);
+      batchSearchInput.addEventListener('input', renderBatchTable);
+      document.getElementById('run-batch-btn').addEventListener('click', renderBatchTable);
+
+      // Initialize first view
+      updateLiveMetrics();
+      renderBatchTable();
+    })();
+  </script>
+
+
+</body></html>
